@@ -30,7 +30,7 @@
 \title[Cyclic covers of the M\"obius group]{Finite cyclic covers of the M\"obius group\\ amalgamate freely over rotations}
 \author{Dave Goel}
 \date{}
-\dedicatory{\normalfont\footnotesize First version: December 12, 2026.\textsuperscript{\normalfont 1}\quad This version: December 17, 2026.}
+\dedicatory{\normalfont\footnotesize First version: December 12, 2026.\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
 \subjclass[2020]{Primary 37C85, 20E06. Secondary 14H37, 30F10}
 \keywords{circle diffeomorphism, amalgamated free product, cyclic cover, algebraic function}
 \begin{document}
@@ -46,15 +46,15 @@ Our proof uses the genera and branch values of curves associated
 with subwords. We deduce that, on the line, the
 universal covering group and the affine group with positive rational
 slopes generate their free product amalgamated over translations.
-The deduction of these results from standard facts about algebraic
-curves is verified in Lean.\footnotemark[2]
+These results are verified in Lean.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_mobius-lifts/tree/main/timestamps}{timestamp proofs} on GitHub):
 \chronitem 2026-12-12, 21:33:48 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_mobius-lifts}).
 \chronitem 2026-12-12, 21:38:10 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25136767}{doi:10.5281/zenodo.25136767} (latest version at \href{https://doi.org/10.5281/zenodo.25136766}{doi:10.5281/zenodo.25136766}).
 \chronitem 2026-12-12, 21:48:23 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01480v1}{hexagon:2612.01480v1} (published live at 22:45:47 UTC the same day).
-\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean}).}
-\footnotetext[2]{The main results of this paper are formalized in Lean~4, with standard textbook facts about curves taken as given (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean}). Details: 41 statements are formalized. Twenty-eight are proved outright, among them the split in Example~\ref{ex:split} and the separation of branches in Figure~\ref{fig:fiber}, stated for continuous branches along loops. Five more are proved from injectivity on the circle: four from Theorem~\ref{thm:circle} itself, and Lemma~\ref{lem:powers} from injectivity for fewer levels, the induction hypothesis of the circle proof. The remaining eight, including Theorems~\ref{thm:circle} and~\ref{thm:line}, Corollary~\ref{cor:adjacent} and Proposition~\ref{prop:path}, are proved from explicitly stated facts on smooth projective curves over~$\C$, among them the Riemann--Hurwitz formula and the finiteness of the automorphism group of a curve of genus at least two. The surjectivity and germ-lifting parts of Lemma~\ref{lem:circle} and the exact ramification and genus count in Lemma~\ref{lem:genus} are not formalized; the formal proof of Lemma~\ref{lem:genus} uses a ramification inequality instead.}
+\chronitem 2026-12-17, 23:00 UTC --- v2 (GitHub tag \texttt{v2} / Zenodo \href{https://doi.org/10.5281/zenodo.25361501}{doi:10.5281/zenodo.25361501}): Added verified Lean~4 formalization (\url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean}).
+\chronitem 2026-12-20, 15:10 UTC --- v3 (this version; wording update, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25455266}{doi:10.5281/zenodo.25455266} and GitHub \url{https://github.com/david44hello/paper_mobius-lifts/tree/v3}}
+\footnotetext[2]{These results are verified in Lean~4 given the stated hypotheses described next, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Zero custom \mbox{axioms}; Lean source: \url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean} --- Details: 41 statements are formalized. Twenty-eight are proved outright, among them the split in Example~\ref{ex:split} and the separation of branches in Figure~\ref{fig:fiber}, stated for continuous branches along loops. Five more are proved from injectivity on the circle: four from Theorem~\ref{thm:circle} itself, and Lemma~\ref{lem:powers} from injectivity for fewer levels, the induction hypothesis of the circle proof. The remaining eight, including Theorems~\ref{thm:circle} and~\ref{thm:line}, Corollary~\ref{cor:adjacent} and Proposition~\ref{prop:path}, are proved from explicitly stated facts on smooth projective curves over~$\C$, among them the Riemann--Hurwitz formula and the finiteness of the automorphism group of a curve of genus at least two. The surjectivity and germ-lifting parts of Lemma~\ref{lem:circle} and the exact ramification and genus count in Lemma~\ref{lem:genus} are not formalized; the formal proof of Lemma~\ref{lem:genus} uses a ramification inequality instead.}
 \maketitle
 
 \section{Introduction}
