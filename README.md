@@ -1,22 +1,24 @@
 # Finite Cyclic Covers of the Möbius Group Amalgamate Freely over Rotations
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (First version: December 12, 2026; This version: December 20, 2026; wording update, mathematics and Lean source unchanged from `v2`)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25455266](https://doi.org/10.5281/zenodo.25455266) | [Zenodo (latest version): 10.5281/zenodo.25136766](https://doi.org/10.5281/zenodo.25136766) | [Hexagon 2612.01480](https://hexagonmath.org/2612.01480)  
-**Lean 4 formalization (`v2`/`v3`, unchanged):** https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean
+**Version:** v4  
+**Permanent record:** https://mathpreprints.org/ICIEN.GOHJV  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25550726  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.25136766  
+**Hexagon:** https://hexagonmath.org/2612.01480
 
 ## Abstract
 
-We give an independent proof of the circle amalgam theorem of Dalthorp and Pickrell. The finite cyclic covers of the Möbius group acting on the circle generate their free product amalgamated over rotations. We exhibit a word with distinct parameters at a repeated level for which four outputs are possible, but analytic continuation from any one reaches only two. This split leaves a step in the degree argument of the fourth arXiv version unjustified for general words. Our proof uses the genera and branch values of curves associated with subwords. We deduce that, on the line, the universal covering group and the affine group with positive rational slopes generate their free product amalgamated over translations. These results are verified in Lean.
+We give an independent proof of the circle amalgam theorem of Dalthorp and Pickrell. The finite cyclic covers of the Möbius group acting on the circle generate their free product amalgamated over rotations. We exhibit a word with distinct parameters at a repeated level for which four outputs are possible, but analytic continuation from any one reaches only two. This split leaves a step in the degree argument of the fourth arXiv version unjustified for general words. Our proof uses the genera and branch values of curves associated with subwords. We deduce that, on the line, the universal covering group and the affine group with positive rational slopes generate their free product amalgamated over translations.
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-These results are verified in Lean 4 given the stated hypotheses described next, checked with `lake comparator` using `nanoda 0.4.32` (zero custom axioms; `41` compared statements across `lean/`, byte-identical to `v2`: `28` proved outright, `5` proved from injectivity on the circle, and `8` including Theorems 1.1 and 1.2 proved from explicitly stated facts on smooth projective curves over `ℂ` such as Riemann–Hurwitz and Hurwitz automorphism finiteness). See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for the exact scope and verification instructions.
+Lean 4 source: https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 28 of 41 checked statements are proved unconditionally (including Example 2.1, the separation of continuous branches along loops in Figure 1, the circle-lift part of Lemma 3.1, the peak-degree part of Lemma 3.3, Lemma 4.1, and supporting statements), and 13 (Theorems 1.1 and 1.2, the Tsuboi and Kitano–Mitsumatsu–Morita corollaries, the gap-genus and branch-value part of Lemma 3.3, Corollary 3.4, and Proposition 5.1, plus four standalone deductions from Theorem 1.1 and Lemma 3.2 from the induction hypothesis on fewer levels) are proved from explicit textbook facts on smooth projective curves over ℂ (places and valuations, fiber degree sums, the Riemann–Hurwitz formula, and finiteness of automorphisms for genus at least two) and, in those five standalone statements and Proposition 5.1, circle-amalgam injectivity passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The surjectivity and germ-lifting parts of Lemma 3.1 and the exact ramification and genus count in Lemma 3.3 (where a ramification inequality is used instead) are not formalized in Lean.
 
-## Contents (`v3`)
+## Contents (`v4`)
 
-- `Goel_Mobius_lifts.pdf` — Complete manuscript (`v3`, 13 pages; MD5 `9e309b38ec35b9a10888563978bbed04`).
-- `Goel_Mobius_lifts.tex` — Standalone public LaTeX source (`v3`; MD5 `16e3609baef7406498c9ba24908c8e35`).
+- `Goel_Mobius_lifts_v4.pdf` — Complete manuscript (`v4`, 13 pages).
+- `Goel_Mobius_lifts_v4.tex` — Standalone public LaTeX source (`v4`).
 - `lean/` — Verified Lean 4 formalization companion (`MobiusLifts`).
 - `comparator/` — Independent `lake comparator` challenge harness.
 - `SHA256SUMS` — SHA-256 manifest of all repository files.

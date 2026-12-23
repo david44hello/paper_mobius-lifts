@@ -30,9 +30,12 @@
 \title[Cyclic covers of the M\"obius group]{Finite cyclic covers of the M\"obius group\\ amalgamate freely over rotations}
 \author{Dave Goel}
 \date{}
-\dedicatory{\normalfont\footnotesize First version: December 12, 2026.\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+\dedicatory{\normalfont\footnotesize \href{https://doi.org/10.5281/zenodo.25136767}{December 12, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/ICIEN.GOHJV}{mathpreprints.org/ICIEN.GOHJV}}
 \subjclass[2020]{Primary 37C85, 20E06. Secondary 14H37, 30F10}
 \keywords{circle diffeomorphism, amalgamated free product, cyclic cover, algebraic function}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
 \begin{document}
 \begin{abstract}
 We give an independent proof of the circle amalgam theorem of Dalthorp
@@ -45,16 +48,16 @@ argument of the fourth arXiv version unjustified for general words.
 Our proof uses the genera and branch values of curves associated
 with subwords. We deduce that, on the line, the
 universal covering group and the affine group with positive rational
-slopes generate their free product amalgamated over translations.
-These results are verified in Lean.\footnotemark[2]
+slopes generate their free product amalgamated over translations.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_mobius-lifts/tree/main/timestamps}{timestamp proofs} on GitHub):
-\chronitem 2026-12-12, 21:33:48 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_mobius-lifts}).
-\chronitem 2026-12-12, 21:38:10 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25136767}{doi:10.5281/zenodo.25136767} (latest version at \href{https://doi.org/10.5281/zenodo.25136766}{doi:10.5281/zenodo.25136766}).
-\chronitem 2026-12-12, 21:48:23 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01480v1}{hexagon:2612.01480v1} (published live at 22:45:47 UTC the same day).
-\chronitem 2026-12-17, 23:00 UTC --- v2 (GitHub tag \texttt{v2} / Zenodo \href{https://doi.org/10.5281/zenodo.25361501}{doi:10.5281/zenodo.25361501}): Added verified Lean~4 formalization (\url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean}).
-\chronitem 2026-12-20, 15:10 UTC --- v3 (this version; wording update, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25455266}{doi:10.5281/zenodo.25455266} and GitHub \url{https://github.com/david44hello/paper_mobius-lifts/tree/v3}}
-\footnotetext[2]{These results are verified in Lean~4 given the stated hypotheses described next, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Zero custom \mbox{axioms}; Lean source: \url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean} --- Details: 41 statements are formalized. Twenty-eight are proved outright, among them the split in Example~\ref{ex:split} and the separation of branches in Figure~\ref{fig:fiber}, stated for continuous branches along loops. Five more are proved from injectivity on the circle: four from Theorem~\ref{thm:circle} itself, and Lemma~\ref{lem:powers} from injectivity for fewer levels, the induction hypothesis of the circle proof. The remaining eight, including Theorems~\ref{thm:circle} and~\ref{thm:line}, Corollary~\ref{cor:adjacent} and Proposition~\ref{prop:path}, are proved from explicitly stated facts on smooth projective curves over~$\C$, among them the Riemann--Hurwitz formula and the finiteness of the automorphism group of a curve of genus at least two. The surjectivity and germ-lifting parts of Lemma~\ref{lem:circle} and the exact ramification and genus count in Lemma~\ref{lem:genus} are not formalized; the formal proof of Lemma~\ref{lem:genus} uses a ramification inequality instead.}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_mobius-lifts/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-12, 21:38 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.25136767}{doi:10.5281/zenodo.25136767} (latest \href{https://doi.org/10.5281/zenodo.25136766}{25136766}) $\cdot$ \href{https://github.com/david44hello/paper_mobius-lifts/tree/v1.00}{GitHub v1.00} (GitHub 21:33 UTC) $\cdot$ \href{https://hexagonmath.org/2612.01480}{Hexagon 2612.01480}
+\item \textbf{2026-12-17, 23:03 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25361501}{doi:10.5281/zenodo.25361501} $\cdot$ \href{https://github.com/david44hello/paper_mobius-lifts/tree/v2}{GitHub v2}
+\item \textbf{2026-12-20, 15:39 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25455266}{doi:10.5281/zenodo.25455266} $\cdot$ \href{https://github.com/david44hello/paper_mobius-lifts/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 03:34 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25550726}{doi:10.5281/zenodo.25550726} $\cdot$ \href{https://github.com/david44hello/paper_mobius-lifts/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 28 of 41 checked statements are proved unconditionally (including Example~2.1, the separation of continuous branches along loops in Figure~1, the circle-lift part of Lemma~3.1, the peak-degree part of Lemma~3.3, Lemma~4.1, and supporting statements), and 13 (Theorems~1.1 and~1.2, the Tsuboi and Kitano--Mitsumatsu--Morita corollaries, the gap-genus and branch-value part of Lemma~3.3, Corollary~3.4, and~Proposition~5.1, plus four standalone deductions from~Theorem~1.1 and Lemma~3.2 from the induction hypothesis on fewer levels) are proved from explicit textbook facts on smooth projective curves over~$\C$ (places and valuations, fiber degree sums, the Riemann--Hurwitz formula, and finiteness of automorphisms for genus at least two) and, in those five standalone statements and~Proposition~5.1, circle-amalgam injectivity passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The surjectivity and germ-lifting parts of Lemma~3.1 and the exact ramification and genus count in Lemma~3.3 (where a ramification inequality is used instead) are not formalized in Lean.}
 \maketitle
 
 \section{Introduction}
@@ -997,7 +1000,7 @@ $P\ast_{\R}(\R\rtimes\R_{>0})$ on the line faithful?
 \end{question}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{10}
 
