@@ -13,14 +13,19 @@ We give an independent proof of the circle amalgam theorem of Dalthorp and Pickr
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_mobius-lifts/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 28 of 41 checked statements are proved unconditionally (including Example 2.1, the separation of continuous branches along loops in Figure 1, the circle-lift part of Lemma 3.1, the peak-degree part of Lemma 3.3, Lemma 4.1, and supporting statements), and 13 (Theorems 1.1 and 1.2, the Tsuboi and Kitano–Mitsumatsu–Morita corollaries, the gap-genus and branch-value part of Lemma 3.3, Corollary 3.4, and Proposition 5.1, plus four standalone deductions from Theorem 1.1 and Lemma 3.2 from the induction hypothesis on fewer levels) are proved from explicit textbook facts on smooth projective curves over ℂ (places and valuations, fiber degree sums, the Riemann–Hurwitz formula, and finiteness of automorphisms for genus at least two) and, in those five standalone statements and Proposition 5.1, circle-amalgam injectivity passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The surjectivity and germ-lifting parts of Lemma 3.1 and the exact ramification and genus count in Lemma 3.3 (where a ramification inequality is used instead) are not formalized in Lean.
+Lean 4 source: https://github.com/david44hello/paper_mobius-lifts/tree/main/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-24-000237` v1 at https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000237&version=1 ). Theorems 1.1 and 1.2, the answer to Tsuboi's question, the injectivity of the map of Kitano, Mitsumatsu and Morita, and the uniqueness of reduced words in Section 8 are proved from published facts on smooth projective curves over ℂ, which are one named hypothesis (`CurveTheoryHyp`): places and valuations, degree sums in finite fibres, the Riemann–Hurwitz formula, and finiteness of the automorphism group for genus at least two. The equivalence of Theorem 1.1 with the statement on reduced words and all of Example 2.1 need no such hypothesis. No step of this paper is assumed. These are 14 compared theorems. Not formalized: the surjectivity and the lifting of germs in Lemma 3.1, and the exact ramification and genus in Lemma 3.3, for which the Lean proof uses an inequality.
+
+Theorem numbers as in version 4 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000237&version=1
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_mobius-lifts/
 
 ## Contents (`v4`)
 
 - `Goel_Mobius_lifts_v4.pdf` — Complete manuscript (`v4`, 13 pages).
 - `Goel_Mobius_lifts_v4.tex` — Standalone public LaTeX source (`v4`).
 - `lean/` — Verified Lean 4 formalization companion (`MobiusLifts`).
-- `comparator/` — Independent `lake comparator` challenge harness.
 - `SHA256SUMS` — SHA-256 manifest of all repository files.
 
 Earlier releases remain preserved at tags [`v1.00`](https://github.com/david44hello/paper_mobius-lifts/tree/v1.00) and [`v2`](https://github.com/david44hello/paper_mobius-lifts/tree/v2).
@@ -28,7 +33,7 @@ Earlier releases remain preserved at tags [`v1.00`](https://github.com/david44he
 ## License
 
 - **Manuscript and LaTeX source (`Goel_Mobius_lifts.pdf`, `Goel_Mobius_lifts.tex`):** Copyright © Dave Goel 2026–now. All rights reserved.
-- **Lean 4 formalization and comparator harness (`lean/`, `comparator/`):** Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
+- **Lean 4 formalization (`lean/`):** Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

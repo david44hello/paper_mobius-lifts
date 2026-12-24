@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Polynomial.Basic
 
 /-!
-# Section 5: Proposition 5.1 — Paths with Two End Actions (`C19`)
+# Section 5: Proposition 5.1 — Paths with Two End Actions
 
 Proves `proposition_5_1_path_proved` (verbatim signature of `Paper/Statements.lean`'s
 `proposition_5_1_path`), exposing clean named lemmas for every stage of Section 5:
@@ -372,7 +372,8 @@ lemma isFunctionField1_of_le {Ω : Type*} [Field Ω] [Algebra ℂ Ω]
       rintro _ rfl
       exact ⟨⟨x, hxE⟩, IntermediateField.subset_adjoin ℂ _ rfl, rfl⟩
   let eKx : KxE ≃ₐ[ℂ] KxF := (KxE.equivMap inc).trans (IntermediateField.equivOfEq hKx_eq)
-  let _ : Module KxE F := Module.compHom F eKx.toRingHom
+  let modF : Module KxE F := Module.compHom F eKx.toRingHom
+  let _ : SMul KxE F := modF.toSMul
   have hfinF_KxE : Module.Finite KxE F := by
     obtain ⟨s, hs⟩ := hfinF.fg_top
     refine ⟨⟨s, ?_⟩⟩
@@ -1045,7 +1046,7 @@ lemma prop_5_5_lex_score_lt (Λ : Finset (List ℝ)) {L₁ L₂ : List ℝ}
   have hcard := Finset.card_lt_card hss
   omega
 
-/-! ### Part 7: Path restriction, subpaths, leaf actions, and Proposition 5.1 (`C19`) -/
+/-! ### Part 7: Path restriction, subpaths, leaf actions, and Proposition 5.1 -/
 
 /-- Restrict a `PathData E a` to a subfield `E' ≤ E` containing all endpoints. -/
 def pathRestrict {Ω : Type*} [Field Ω] [Algebra ℂ Ω]
@@ -1299,7 +1300,7 @@ lemma leaf_action_from_lemma_4_1
     exact ⟨σ, .fold gFold (g.word.foldFromGap_isFold i D hD) rfl rfl,
       g.word.foldFromGap_inLevels hgS i D hD, hlex⟩
 
-/-- Main Section 5 theorem (`C19` / Proposition 5.1): proved by strong induction on path length `k`,
+/-- Main Section 5 theorem (Proposition 5.1): proved by strong induction on path length `k`,
 outer induction on `[E : ℂ(z_L)]`, and inner induction on the finite lexicographic displacement
 score. -/
 theorem proposition_5_1_path_proved

@@ -1,166 +1,63 @@
-# What to Read — Proof Guide
+# What to read
 
-This guide summarizes the Lean 4.35 formalization of *Finite cyclic covers of the Möbius group
-amalgamate freely over rotations* (Dave Goel, `v1.00`, commit
-`e1e2b6d1f82405f4bf274ed0b3ac16319df3beae`), how the 41 mapped declarations in
-`MobiusLifts/Paper/Statements.lean` correspond to the paper, what each declaration takes as given,
-and how to inspect and verify the release.
+This guide explains what the Lean files prove about *Finite Cyclic Covers of the Möbius Group Amalgamate Freely over Rotations* and where to look.
 
-## 1. Entry Points for Readers
+## The short version
 
-1. **`MobiusLifts/Paper/Statements.lean`** — All `41` mapped statements corresponding to the `41`
-   formalized rows of `CLAIM_MAP.tsv` (`33 PROVED`, `4 PROVED GIVEN CurveTheoryHyp`,
-   `4 PROVED GIVEN CurveTheory`; zero `sorry` in `lean/`).
-2. **`MobiusLifts/Defs/`** (hash-locked in `FROZEN_STATEMENTS_SHA256SUMS`):
-   - `DiskAut.lean` — `Aut(𝔻)` with group structure, `evalC`, `evalDisc`, `evalCircle`,
-     circle reflection `reflect`, Poincaré distance `hypDist`, and displacement `displacement`.
-   - `CircleLine.lean` — `DiffOmegaPosR`, `DiffOmegaPosCircle`, `IsContinuousLift`, `liftGroup m`,
-     `circleAmalgamHom`, `circleAmalgamSubHom`, `universalCoverPSL2R`, `affineGroup`,
-     `lineAmalgamHom`, and `kmmSubgroup`.
-   - `Example21.lean` — Parameters `(1/2, -1/4, i/2)`, projected maps `A, B, C`, Dalthorp–Pickrell
-     formula `(3.1)` (`dpFormula31`), principal lifts (`dpPrincipalLift`), quadratic factors
-     `quadPlus`/`quadMinus`, roots `rootU`/`rootV`, and `branchLocus`.
-   - `CurveInterface.lean` — Minimal textbook `CurveTheory Ω` interface (lines 31–88: `Place`,
-     `genus`, `ord`, `valAt`, `ramIdx`, `fiber_sum_ramIdx`, `riemann_hurwitz`, `hurwitz_finite`)
-     and `IsFunctionField1`.
-   - `PathDefs.lean` — `DiskAut.evalField`, `ChainWord`, `IsChainTuple`, `IsFold`, `foldFromGap`,
-     `dispList`, `GapInField`, `EndAction`, and `PathData`.
-3. **`CLAIM_MAP.tsv` & `PROOF_STEPS.tsv`** — Claim and proof-step map between
-   `Goel_Mobius_lifts.tex` and the Lean declarations (`33 PROVED`, `4 PROVED GIVEN CurveTheoryHyp`,
-   `4 PROVED GIVEN CurveTheory`, `2 not formalized`: `C09b` and `C12a2`).
-4. **`PrintAxioms.lean` & `comparator/Challenge.lean`** — `PrintAxioms.lean` prints exact types
-   and kernel dependencies for nine headline theorems (`lake env lean PrintAxioms.lean`);
-   `scripts/audit.py` and full verification cover all `41` mapped declarations.
-   `comparator/Challenge.lean` reproduces all `41` theorem statements verbatim with intentional
-   open proofs and zero proof-module imports (importing the five shared definition modules at
-   lines 6–10).
-5. **`AUDIT.md` & `AUDIT_NOTES.md`** — Machine-verified kernel dependency table (`audit.py`) and
-   detailed scope, citation, and proof-method notes.
+1. All definitions of the compared theorems are in `MobiusLifts/Core.lean`.
+2. `RegistryChallenge.lean` has the same definitions and the fourteen theorems with open proofs.
+3. `MobiusLifts/Paper/Statements.lean` has these theorems and the steps of the proof, under the numbers of the paper. The proofs are in `MobiusLifts/Proofs/`.
 
-## 2. Headline Results and Explicit Assumptions
+To trust the result, read `RegistryChallenge.lean`. Lean checks the rest.
 
-Zero custom postulates exist in `lean/`. Every mapped declaration uses only Lean's three standard
-kernel axioms (`propext`, `Classical.choice`, `Quot.sound`).
+## The definitions
 
-Of the 41 mapped declarations, 33 take no curve-theory input. Four of these deduce consequences
-from circle injectivity. Lemma 3.2 assumes injectivity on the smaller set of levels. The remaining
-eight use explicit curve theory. Among them Proposition 5.1 also assumes the smaller-set induction
-hypothesis. The circle proof supplies that induction hypothesis internally.
+- **Disk automorphisms.** `DiskAut` is $\mathrm{Aut}(\mathbb D)$. An element is a rotation ζ and a shift a in the disk, for the map $z\mapsto\zeta(z+a)/(1+\bar az)$. The product is the composition.
+- **Diffeomorphisms.** `DiffOmegaPosR` is the group of increasing real analytic bijections of ℝ with real analytic inverse. `DiffOmegaPosCircle` is the group of bijections of the circle that have such a map as a lift.
+- **Lifts.** `IsContinuousLift m M f` says that f is continuous with $f(v)^m=M(v^m)$. `liftGroup m` is $G_m$, and `rotationGroup` is the group 𝕋 of rotations.
+- **Amalgams.** `circleAmalgam` is the free product of all $G_m$ with 𝕋 identified, by Mathlib's `Monoid.PushoutI`, and `circleAmalgamHom` is the natural homomorphism to the diffeomorphisms. `circleAmalgamSub S` and `circleAmalgamSubHom S` are the same for the levels in a set S.
+- **The line.** `universalCoverPSL2R` is P, all maps in `DiffOmegaPosR` that commute with $x\mapsto x+1$ and are lifts of an element of $\mathrm{Aut}(\mathbb D)$ under $x\mapsto e^{2\pi ix}$. `affineGroup Λ` is $A_\Lambda$, `lineAmalgamHom Λ` is the homomorphism of Theorem 1.2, and `kmmSubgroup` is $\langle2,3\rangle$.
+- **Curves.** `IsFunctionField1 L` says that L is a function field of one variable over ℂ. `CurveTheory Ω` is a record with the facts on all such fields L inside Ω, and `CurveTheoryHyp` says that there is such a record for every algebraically closed field Ω over ℂ.
+- **Example 2.1.** `dpFormula31` is the quotient of the product of the levels by the product of the greatest common divisors of neighbours. `mapA`, `mapB`, `mapC` are the three automorphisms, `factorPlusC` and `factorMinusC` the two quadratic expressions, `rootU` and `rootV` the points u and v.
 
-- **Example 2.1 & Figure 1 (`C08a–C08h`, `PROVED`, no curve-theory input):**
-  Dalthorp–Pickrell formula `(3.1)` equals `4` on `(2, 4, 2)` (`C08a`), the elimination quartic
-  factors into two distinct irreducible quadratics of exact degree `2` over `ℂ(X)` (`C08b–C08e`),
-  the fiber at `x = 1` consists of `{u, -u, v, -v}` with principal lifts `(1, 1, u)` (`C08f`),
-  `C08g` proves continuous branch endpoint separation (for any continuous loop at `1` avoiding
-  `{0, ±i/√2}` and any continuous solution `w` along it, `w` stays on its quadratic factor and
-  ends in `{u, -v}` when starting at `u`, or in `{-u, v}` when starting at `-u`), and `C08h`
-  constructs an explicit continuous loop avoiding the larger `branchLocus` exchanging `u → -v` and
-  `-u → v`. These continuous branch statements match the paper's simple-root local holomorphic
-  branch interpretation without claiming general formal analytic-continuation machinery.
-- **Line-action reduction and separate circle-injectivity consequences (`C06a`, `C07a`, `C04a`,
-  `C22`, `PROVED`, conditional on circle injectivity alone with no curve-theory input):**
-  - **Line-action reduction (`C06a`, `theorem_1_2_line_action_of_circle`) and its specialization
-    (`C07a`, `corollary_kmm_injective_of_circle`):** for every positive rational slope subgroup
-    `Λ ≤ ℚ_{>0}`, `P ∗_ℝ A_Λ → Diff^ω_+(ℝ)` is injective given circle injectivity, specializing to
-    the Kitano–Mitsumatsu–Morita map `(9)` for `Z_{(2,3)} = ⟨2, 3⟩` (`C07a`).
-  - **Separate consequences of circle injectivity (`C04a`, `C22`):** Tsuboi's Question 8.6 for any
-    two distinct levels (`C04a`, `corollary_tsuboi_q86_of_circle`) and full uniqueness of
-    right-to-left reduced expressions up to intermediate rotations (`C22`,
-    `corollary_8_unique_reduced_word_of_circle`) follow directly from circle injectivity.
-  - **Real and irrational slopes (`C05`, `C23`, `C24`):** for every positive real slope subgroup
-    `Λ ≤ ℝ_{>0}`, `A_Λ ∩ P = ℝ` (`C05`); irrational slopes admit no positive common scale (`C23`);
-    and `exp(2πix), exp(2πiqx)` satisfy no nonzero polynomial relation over `ℂ` (`C24`).
-    **Injectivity of the line amalgam for arbitrary positive real slope subgroups remains open**
-    (TeX lines 985–988).
-- **Circle amalgam and curve-theory results (`C02`, `C04b`, `C06b`, `C07b`,
-  `PROVED GIVEN CurveTheoryHyp`; `C12b`, `C13a`, `C13b`, `C19`, `PROVED GIVEN CurveTheory`):**
-  Theorem 1.1 (`C02`, `theorem_1_1_circle_amalgam`: `∗_{𝕋, m ≥ 1} G_m → Diff^ω_+(S¹)` is injective)
-  and its direct corollaries (`C04b`, `C06b`, `C07b`) are proved from Lean's three standard axioms
-  and the explicit textbook curve-theory hypothesis (`CurveTheory` in
-  `MobiusLifts/Defs/CurveInterface.lean`, lines 31–88, and the abbreviation `CurveTheoryHyp` in
-  `MobiusLifts/Paper/Statements.lean`, lines 36–37, capturing smooth projective models of
-  one-variable function fields over `ℂ`, discrete valuations with residue field `ℂ`, fiber degree
-  sums, Riemann–Hurwitz to `ℙ¹`, and Hurwitz finiteness of `Aut_ℂ(L)` for genus `≥ 2`; citing
-  F. Oort, *The Riemann–Hurwitz Formula*, pp. 568–569 Thms 1.1 & 1.5, §3.1 p. 580, §4.1 p. 581
-  [refereed, statement-level verified]; The Stacks Project, §53.2 Thm 53.2.6 & Lem 53.2.8
-  [tag `0BXX`], §53.12 [tag `0C1B`], and Rem. 15.113.6 [tag `0EXQ`] (statement-level
-  verified]; and the manuscript reference H. M. Farkas & I. Kra, *Riemann Surfaces*, 2nd ed.,
-  GTM 71, Springer, 1992, Ch. I & V.1.3 [refereed, edition and contents verified]). The interface
-  mentions no paper-specific objects.
+## The hypothesis on curves
 
-## 3. Proof Architecture (`MobiusLifts/Proofs/`, 14 Modules)
+`CurveTheoryHyp` is data together with its properties. For every function field L it has a set of places, a genus, the order and the value of an element at a place, and ramification indices. The properties are:
 
-| Module | Sections / Claims Covered | Premise / Status |
+| Part | Content | Source |
 | --- | --- | --- |
-| `CircleLift.lean` | §1 lift existence, cardinality `m`, rotation criterion, Lemma 3.1 (`C01a–C01c`, `C09a`) | `PROVED` (no curve input) |
-| `AmalgamCore.lean` | `PushoutI` normal-word engines, cyclic reduction, finite-support reduction (`C03`; plus `C04a`, `C22` conditional on circle injectivity) | `PROVED` (no curve input) |
-| `LineAction.lean` | §1.1, §7 & §8 rotation lifts, `A_Λ ∩ P = ℝ`, denominator clearing, §7 example, irrational no-common-scale (`C01d`, `C05`, `C21`, `C23`; plus `C06a`, `C07a` conditional on circle injectivity) | `PROVED` (no curve input) |
-| `ExampleSplit.lean`, `ExampleSplitMonodromy.lean`, `Example21.lean` | §2 & Figure 1 algebra, irreducibility, fiber at `1`, continuous branch endpoint separation & explicit loop exchange (`C08a–C08h`) | `PROVED` (no curve input) |
-| `DiskEngines.lean` | §3.3 reflection, §5.1–5.2 barycenter & two rotations, §5.5 hyperbolic cosine rule (`C11`, `C15`, `C16a–C16b`, `C18a`) | `PROVED` (no curve input) |
-| `PeakEisenstein.lean` | §3.3 peak-curve degree `B` via Eisenstein's criterion & Gauss's lemma (`C12a`) | `PROVED` (no curve input) |
-| `UltrafilterField.lean` | §3.2 ultrafilter-germ field `UFAlg`, Lemma 3.2 intermediate powers (`C10`, assumes smaller-level-set IH `hIH`), §5.5 `dispList` finiteness | `PROVED` (no curve input; `C10` takes `hIH`) |
-| `GapGenus.lean` | Function-field finiteness over any transcendental, rational genus `0`, Lemma 3.3, Corollary 3.4 (`C12b`, `C13a`, `C13b`) | `PROVED GIVEN CurveTheory` |
-| `KummerEndAction.lean` | §4 Lemma 4.1 Kummer tower & fold realization, §5.4 one-gap example, §5.5 lex growth, §6 shortest arc (`C14`, `C17`, `C18b`, `C20`) | `PROVED` (no curve input) |
-| `PathInduction.lean` | §5 Proposition 5.1 nested induction on `k`, `[E : ℂ(z_L)]`, and finite `lexScore` (`C19`, also takes smaller-level-set IH `hIH`) | `PROVED GIVEN CurveTheory` (plus `hIH`) |
-| `CircleAmalgam.lean` | §6 finite-level induction closing the circle (`C02`, discharging `hIH` internally; plus `C04b`, `C06b`, `C07b`) | `PROVED GIVEN CurveTheoryHyp` |
-| `IrrationalSlopes.lean` | §8 exponential algebraic independence for irrational slopes (`C24`) | `PROVED` (no curve input) |
+| 1 | the order at a place is a valuation that is trivial on ℂ, and every element without a pole there has exactly one value in ℂ | Stacks Project, Section 53.2 |
+| 2 | the fibres of a nonconstant x are finite, the ramification indices in a fibre add up to $[L:\mathbb C(x)]$, and only finitely many places ramify | Stacks Project, Remark 15.113.6 (tag 09E8), with residue degrees 1 over ℂ. Lemma 53.12.4 (tag 0C1F) for the ramified places |
+| 3 | $2g-2=-2[L:\mathbb C(x)]+\sum(e_P-1)$, the Riemann-Hurwitz formula for a map to the projective line | Oort, *The Riemann-Hurwitz formula*, Theorem 1.1. Also Stacks Project, Lemma 53.12.4 (tag 0C1F) |
+| 4 | L has only finitely many automorphisms over ℂ if $g\ge2$ | Oort, Theorem 1.5, with the bound $84(g-1)$ of Hurwitz in Theorem 1.6 |
 
-## 4. Documented Proof-Method Differences and Open Rows
+No object of the paper occurs in it: no circle, no disk automorphism, no lift, no amalgam.
 
-- **Three proof-method differences (see `AUDIT_NOTES.md` §3):**
-  1. Lemma 3.2 (`C10`) uses an ultrafilter-germ embedding into `UFAlg` and finite Galois theory
-     instead of projective-curve normalization and trace averaging.
-  2. Lemma 3.3 (`C12b`) proves `g ≥ 1` and genus-1 branch values directly on `L` via
-     `B(e - 1) ≥ (B - 1)e` (`2(e - 1) ≥ e` at `B = 2`) and downward propagation + word reversal.
-  3. Section 5 (`C19`) keeps Figure 2 scoped strictly to the printed diagram and implements the
-     generating diagram via distinct rational endpoint subfields and maximum-distance leaf
-     deletion.
-- **Open rows (tracked separately as `not formalized` in `CLAIM_MAP.tsv`):**
-  - `C09b` — Lemma 3.1 projective component surjection and local holomorphic germ lifting on a
-    projective curve (no algebraic-curve library in Mathlib `v4.35.0`).
-  - `C12a2` — Lemma 3.3 total ramification at the `2A` peak values, absence of further ramification
-    elsewhere, and exact peak-curve genus `(A - 1)(B - 1)`.
+## The theorems and their conditions
 
-## 5. How to Verify Locally (Command Recipes)
+| Paper | Lean | File of the proof | Conditions to know |
+| --- | --- | --- | --- |
+| Theorem 1.1 | `theorem_1_1_circle_amalgam` | `CircleAmalgam` | given `CurveTheoryHyp`. All levels $m\ge1$ at once |
+| Section 1 | `theorem_1_1_reduced_word_equiv` | `AmalgamCore` | an equivalence, without hypothesis. The product is composed from right to left |
+| Section 1, Question 8.6 of Tsuboi | `corollary_tsuboi_q86` | `AmalgamCore` | given `CurveTheoryHyp`. Two different levels |
+| Theorem 1.2 | `theorem_1_2_line_action` | `LineAction` | given `CurveTheoryHyp`. Every group Λ of positive rational numbers |
+| Section 1.1 | `corollary_kmm_injective` | `LineAction` | given `CurveTheoryHyp` |
+| Section 8 | `corollary_8_unique_reduced_word` | `AmalgamCore` | given `CurveTheoryHyp`. Both words reduced, equal up to a rotation on each side |
+| Example 2.1 | `example_2_1_dp_formula_31`, `example_2_1_maps`, `example_2_1_elimination`, `example_2_1_quadratics_distinct_irreducible`, `example_2_1_discriminant_not_square`, `example_2_1_fiber_at_one` | `Example21` | no hypothesis. The fractions and the elimination are stated where the denominators are not 0 |
+| Example 2.1, Figure 1 | `example_2_1_loop_orbit_separation`, `example_2_1_figure_1_loop_swap` | `ExampleSplit`, `ExampleSplitMonodromy` | no hypothesis. Closed paths from $x=1$ and continuous solutions along them |
 
-From `lean/`:
+## How the proof goes
 
-```sh
-./scripts/check.sh
-lake env lean PrintAxioms.lean
-./scripts/kernel_replay.sh
-```
+1. **Words.** The amalgam embeds if and only if no nonempty reduced word acts as a rotation. This is the normal form theorem of amalgams in Mathlib.
+2. **Curves.** A relation is cut at every letter of its smallest level a. The words between two cuts define function fields, generated by the two end coordinates to the power a. A ramification count gives lower bounds for their genera.
+3. **Finiteness.** The field that belongs to the whole relation has genus at least 2, so it has only finitely many automorphisms. A shortest arc of the relation that generates this field gives automorphisms at both of its ends.
+4. **Paths.** An induction on the length of a path shows that two such automorphisms generate an infinite group. This contradicts step 3.
+5. **The line.** Finitely many positive rational scales have a common denominator. In a suitable variable $e^{2\pi icx}$ a word on the line becomes a word of circle lifts, and Theorem 1.1 applies.
+6. **The example.** Everything follows from explicit fractions, an irreducibility argument over ℂ(x), and one explicit closed path.
 
-See `comparator/README.md` for running `lake comparator` (standard, `--paranoid`, and optional
-standalone `nanoda 0.4.32`).
+## What is not covered
 
-## 6. Recorded Local Verification Runs (Commit `de7e2e8`)
+- **In the library, not compared:** Lemmas 3.1 to 3.3, Corollary 3.4, Lemma 4.1 and Proposition 5.1, which are steps of the proof of Theorem 1.1, the example of Section 7 and the remark on irrational scales in Section 8. The genus part of Lemma 3.3, Corollary 3.4 and Proposition 5.1 are proved for a given `CurveTheory Ω`. Lemma 3.2 and Proposition 5.1 have the induction hypothesis of the proof of Theorem 1.1 as a hypothesis, the injectivity for fewer levels.
+- **Not formalized:** the surjectivity and the lifting of germs in Lemma 3.1, and the exact ramification and genus in Lemma 3.3. The proof here uses an inequality instead.
 
-All whole-tree build, kernel-replay, export-checker, and comparator runs below were completed on
-commit `de7e2e88d1a66dc07f0a749b97d82de1d68f1f1d` (Lean `v4.35.0` / Mathlib `v4.35.0`). This
-documentation-only revision edits only Markdown guides and `CLAIM_MAP.tsv` notes; every `.lean`
-file, `comparator/Challenge.lean`, `comparator/comparator.json`, `comparator/lakefile.toml`, and
-`lean/AUDIT.md` is byte-for-byte identical to `de7e2e8`.
-
-- **Clean build & axiom audit (`./scripts/check.sh` from empty):** passed (`exit 0`); all 41
-  mapped declarations matched `AUDIT.md` and `CLAIM_MAP.tsv` with only `propext`,
-  `Classical.choice`, and `Quot.sound` (plus all 9 headline checks in `PrintAxioms.lean`); peak
-  observed Lean resident memory was `3,579,052 KiB` (`~3.41 GiB`).
-- **Olean kernel replay (`leanchecker`):** all 20 declaration-bearing modules passed (`MobiusLifts`
-  root imports only).
-- **Six standalone full-library export runs:** on one full-library export (`57,533` declaration
-  records, `1,014` requests representing `1,012` distinct safe names including every mapped target
-  once; 2 generated unsafe recursion helpers excluded), all six standalone runs passed (Lean
-  default, Lean paranoid, `lean4lean`, bundled `nanoda` [zero type-checking errors; one printing
-  diagnostic `"Unable to print axioms"`, while the Lean probe verified all 41 axiom lists],
-  `con-leche`, and `con-ron`).
-- **Three `lake comparator` modes (all 41 targets; identical challenge and solution exports):**
-  all three modes returned `Your solution is okay!` (`exit 0`) with only the three standard axioms
-  permitted:
-  1. **Standard mode:** Lean default accepted.
-  2. **`--paranoid` mode:** Lean paranoid, `lean4lean`, bundled `nanoda`, `con-leche`, `con-ron`,
-     and Lean default accepted.
-  3. **External `nanoda 0.4.32` mode:** external `nanoda 0.4.32` and Lean default accepted
-     (bundled and external `nanoda` are counted as separate runs of one implementation).
-
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

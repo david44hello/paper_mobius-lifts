@@ -362,8 +362,8 @@ theorem exists_cyclically_reduced_of_not_injective
       rcases plast with ⟨i', gl⟩
       dsimp only at hsame
       subst hsame
-      -- `x = base nw.head * of i g0 * midProd * of i gl`.
-      -- Conjugate `x` by `of i gl`: `y := of i gl * x * (of i gl)⁻¹ = of i (gl * φ i nw.head * g0) * midProd`.
+      -- `x = base nw.head * of i g0 * r * of i gl`, with `r` the product of the letters between.
+      -- Conjugate `x` by `of i gl`: `y := of i gl * x * (of i gl)⁻¹ = of i (gl * φ i nw.head * g0) * r`.
       let c : PushoutI φ := of i gl
       let y : PushoutI φ := c * x * c⁻¹
       have hy1 : y ≠ 1 := by
@@ -466,7 +466,7 @@ theorem exists_cyclically_reduced_of_not_injective
 
 end Generic
 
-/-! ### Specialization to `circleAmalgam` and `circleAmalgamSub` (`C03`, `C04a`, `C22`) -/
+/-! ### Specialization to `circleAmalgam` and `circleAmalgamSub` -/
 
 lemma rotationHom_injective : Function.Injective DiffOmegaPosCircle.rotationHom := by
   intro ρ₁ ρ₂ h
@@ -485,7 +485,7 @@ lemma mem_rotationToLiftGroup_range_iff (m : ℕ+) (g : liftGroup m) :
   · rintro ⟨ρ, hρ⟩
     exact ⟨ρ, Subtype.ext hρ⟩
 
-/-- C03 proved: `circleAmalgamHom` is injective iff no nonempty right-to-left reduced word
+/-- `circleAmalgamHom` is injective iff no nonempty right-to-left reduced word
 acts as a rotation. -/
 theorem theorem_1_1_reduced_word_equiv_proved :
     Function.Injective circleAmalgamHom ↔
@@ -769,13 +769,13 @@ theorem circleAmalgamHom_injective_of_finset
   rw [hprod]
   exact hρ
 
-/-- C04a proved (Tsuboi Q8.6 conditional on circle injectivity). -/
+/-- Question 8.6 of Tsuboi, given injectivity on the circle. -/
 theorem corollary_tsuboi_q86_of_circle_proved (hCircle : Function.Injective circleAmalgamHom)
     (m₁ m₂ : ℕ+) (_hne : m₁ ≠ m₂) :
     Function.Injective (circleAmalgamSubHom ({m₁, m₂} : Set ℕ+)) :=
   circleAmalgamSubHom_injective_of_full hCircle {m₁, m₂}
 
-/-- C22 proved: full uniqueness of right-to-left reduced expressions in `⟨G_m⟩`
+/-- Full uniqueness of right-to-left reduced expressions in `⟨G_m⟩`
 (equal lengths, equal level sequences, and intermediate rotations) on any subset `S ⊆ ℕ+`
 where `circleAmalgamSubHom S` is injective. -/
 theorem unique_reduced_word_of_sub_injective {S : Set ℕ+}
@@ -943,7 +943,7 @@ theorem unique_reduced_word_of_sub_injective {S : Set ℕ+}
       rw [hfl, hfl', hρ_a, hρ_b] at hst
       exact hst
 
-/-- C22 proved: full uniqueness of reduced expressions from `Function.Injective circleAmalgamHom`. -/
+/-- Full uniqueness of reduced expressions from `Function.Injective circleAmalgamHom`. -/
 theorem corollary_8_unique_reduced_word_of_circle_proved
     (hCircle : Function.Injective circleAmalgamHom)
     (r r' : ℕ) (ms : Fin r → ℕ+) (ms' : Fin r' → ℕ+)

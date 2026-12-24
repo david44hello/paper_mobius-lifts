@@ -578,7 +578,7 @@ lemma eq_rotation_mul_baseLiftDiff (m : ℕ+) (M : DiskAut) (f : Circle → Circ
   rw [← hx]
   exact (div_mul_cancel _ _).symm
 
-/-- C01a proved: every raw continuous lift lies in `liftGroup m ≤ Diff^ω_+(S¹)`. -/
+/-- Every raw continuous lift lies in `liftGroup m ≤ Diff^ω_+(S¹)`. -/
 theorem prop_continuous_lift_mem_diff_proved (m : ℕ+) (M : DiskAut) (f : Circle → Circle)
     (hf : IsContinuousLift m M f) :
     ∃ g : liftGroup m, ∀ v : Circle, (g : DiffOmegaPosCircle) v = f v := by
@@ -586,7 +586,7 @@ theorem prop_continuous_lift_mem_diff_proved (m : ℕ+) (M : DiskAut) (f : Circl
   refine ⟨rotationToLiftGroup m ω * baseLift m M, fun v => ?_⟩
   exact (hfeq v).symm
 
-/-- C01b proved: each `M ∈ Aut(𝔻)` has exactly `m` continuous level-`m` lifts. -/
+/-- Each `M ∈ Aut(𝔻)` has exactly `m` continuous level-`m` lifts. -/
 theorem prop_lift_card_proved (m : ℕ+) (M : DiskAut) :
     Nat.card { f : Circle → Circle // IsContinuousLift m M f } = (m : ℕ) := by
   let rootOfK : Fin (m : ℕ) → Circle := fun k => Real.fourierChar ((k.1 : ℝ) / (m : ℝ))
@@ -668,7 +668,7 @@ lemma isRotation_of_evalCircle_eq_mul (M : DiskAut) (ζ : Circle)
     exact (mul_eq_zero.mp this).resolve_left two_ne_zero
   exact Complex.UnitDisc.coe_injective ha0
 
-/-- C01c proved: `f ∈ G_m` projecting to `M` is a rotation iff `M.IsRotation`. -/
+/-- An element `f ∈ G_m` projecting to `M` is a rotation iff `M.IsRotation`. -/
 theorem prop_lift_mem_rotation_iff_proved (m : ℕ+) (M : DiskAut) (f : DiffOmegaPosCircle)
     (hf : ∀ v : Circle, (f v) ^ (m : ℕ) = M.evalCircle (v ^ (m : ℕ))) :
     f ∈ DiffOmegaPosCircle.rotationGroup ↔ M.IsRotation := by
@@ -718,7 +718,7 @@ theorem prop_lift_mem_rotation_iff_proved (m : ℕ+) (M : DiskAut) (f : DiffOmeg
     rw [mul_assoc, h2']
     group
 
-/-- C09a proved (Lemma 3.1): circle-invariance and unique lift extension along `S¹` for
+/-- Lemma 3.1: circle-invariance and unique lift extension along `S¹` for
 arbitrary positive level sequences and disk automorphisms. -/
 theorem lemma_3_1_circle_branches_proved (r : ℕ) (ms : Fin r → ℕ+) (Ms : Fin r → DiskAut)
     (v : Fin (r + 1) → ℂ)

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MobiusLifts.theorem_1_1_circle_amalgam",
+    "MobiusLifts.theorem_1_1_reduced_word_equiv",
+    "MobiusLifts.corollary_tsuboi_q86",
+    "MobiusLifts.theorem_1_2_line_action",
+    "MobiusLifts.corollary_kmm_injective",
+    "MobiusLifts.corollary_8_unique_reduced_word",
+    "MobiusLifts.example_2_1_dp_formula_31",
+    "MobiusLifts.example_2_1_maps",
+    "MobiusLifts.example_2_1_elimination",
+    "MobiusLifts.example_2_1_quadratics_distinct_irreducible",
+    "MobiusLifts.example_2_1_discriminant_not_square",
+    "MobiusLifts.example_2_1_fiber_at_one",
+    "MobiusLifts.example_2_1_loop_orbit_separation",
+    "MobiusLifts.example_2_1_figure_1_loop_swap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

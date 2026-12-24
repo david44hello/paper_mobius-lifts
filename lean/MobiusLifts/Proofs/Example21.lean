@@ -11,12 +11,10 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
-# Example 2.1 and Figure 1: Statements-Adapter Module
+# Example 2.1 and Figure 1: the theorems in the form of the paper
 
-Wires `ExampleSplit` and `ExampleSplitMonodromy` to the exact signatures of Section 2
-and Figure 1 in `MobiusLifts.Paper.Statements` (`C08a`--`C08h`), plus the loop-separation
-theorems `example_2_1_continuation_stays_in_plus_orbit` and
-`example_2_1_continuation_stays_in_minus_orbit`.
+The results of `ExampleSplit` and `ExampleSplitMonodromy`, brought into the form in which
+`MobiusLifts.Paper.Statements` states Example 2.1 and Figure 1.
 -/
 
 @[expose] public section
@@ -472,7 +470,7 @@ theorem example_2_1_loop_orbit_separation_proved (γ w : ℝ → ℂ)
     refine ⟨fun t ht => ?_, h.2.1, h.2.2.1, h.2.2.2⟩
     unfold Example21.factorMinusC; rw [constC_eq]; linear_combination h.1 t ht
 
-/-- Proved `example_2_1_continuation_stays_in_factor`. -/
+/-- Analytic continuation on a connected open set around `1` stays in one factor. -/
 theorem example_2_1_continuation_stays_in_factor_proved (U : Set ℂ) (_hU_open : IsOpen U)
     (hU_conn : IsPreconnected U) (h1 : (1 : ℂ) ∈ U) (w : ℂ → ℂ)
     (hw : AnalyticOnNhd ℂ w U) :

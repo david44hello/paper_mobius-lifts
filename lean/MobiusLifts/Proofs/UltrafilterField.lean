@@ -28,7 +28,7 @@ Constructs the concrete ultrafilter-germ field `UF := Filter.Germ ufZero ℂ` fo
 Using `IsAlgClosed.lift`, real-analytic circle-lift realization (`CircleLift.baseLiftDiff`),
 the analytic identity theorem (`AnalyticOnNhd.eq_of_frequently_eq`), and the level-induction
 uniqueness theorem (`AmalgamCore.unique_reduced_word_of_sub_injective`), proves:
-1. `lemma_3_2_intermediate_powers_proved` (Lemma 3.2 / `C10`).
+1. `lemma_3_2_intermediate_powers_proved` (Lemma 3.2).
 2. `chainWord_dispList_eq_of_same_endpoints` and `chainWord_dispList_finite_of_finite_endpoints`
    (§5.5 finite displacement lists for fixed endpoints / finite orbit).
 -/
@@ -688,6 +688,8 @@ lemma exists_algHom_to_UFAlg {Ω : Type} [Field Ω] [Algebra ℂ Ω]
       exact this.symm
     rw [hcomm]
     exact hP_eval⟩
+  have := isTorsionFree_of_field F0 N
+  have := isTorsionFree_of_field F0 UFAlg
   let ιF0 : N →ₐ[F0] UFAlg := IsAlgClosed.lift
   let ι : N →ₐ[ℂ] UFAlg := ιF0.restrictScalars ℂ
   refine ⟨ι, ?_⟩
@@ -997,7 +999,7 @@ theorem compare_two_chainTuples
     rw [← hL, ← hR]
     exact hpow_apply
 
-/-! ### Part 7: Lemma 3.2 (`C10`) and §5.5 Displacement-List Uniqueness -/
+/-! ### Part 7: Lemma 3.2 and §5.5 Displacement-List Uniqueness -/
 
 /-- Helper: if `ρ^m = 1` and `ρ^n = 1` in `Circle`, then `ρ^(Nat.gcd m n) = 1`. -/
 private lemma circle_pow_gcd_eq_one {ρ : Circle} {m n : ℕ}
@@ -1006,7 +1008,7 @@ private lemma circle_pow_gcd_eq_one {ρ : Circle} {m n : ℕ}
     Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one hm) (orderOf_dvd_of_pow_eq_one hn)
   exact orderOf_dvd_iff_pow_eq_one.mp hdvd
 
-/-- Proved `lemma_3_2_intermediate_powers` (`C10`). -/
+/-- Lemma 3.2, intermediate powers. -/
 theorem lemma_3_2_intermediate_powers_proved
     {Ω : Type} [Field Ω] [Algebra ℂ Ω] [IsAlgClosed Ω]
     (S : Finset ℕ+) (a : ℕ+)
@@ -1066,6 +1068,7 @@ theorem lemma_3_2_intermediate_powers_proved
         Polynomial.eval_map, ← Polynomial.aeval_def]
       rw [map_prod]
       exact Finset.prod_eq_zero (Finset.mem_univ j) (minpoly.aeval K (v j))
+    have := isTorsionFree_of_field K N
     have hP_splits_N : (P.map (algebraMap K N)).Splits := by
       have hΩ_splits : (P.map (algebraMap K Ω)).Splits := IsAlgClosed.splits _
       rw [Polynomial.splits_iff_card_roots] at hΩ_splits ⊢

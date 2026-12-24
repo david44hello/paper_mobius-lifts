@@ -35,6 +35,11 @@ open scoped ComplexConjugate
 
 noncomputable section
 
+/-- A field extension is torsion-free. Stated for two plain fields, because the instance search for
+intermediate fields of intermediate fields is long. -/
+lemma isTorsionFree_of_field (K E : Type*) [Field K] [Field E] [Algebra K E] :
+    Module.IsTorsionFree K E := inferInstance
+
 /-! ### Algebraic helpers for `DiskAut.evalField` and roots of unity -/
 
 /-- `M.evalField` commutes with any `ℂ`-algebra homomorphism. -/
@@ -597,6 +602,7 @@ private lemma exists_prime_order_aut_of_radical_extension
         _ ≤ (P.map (algebraMap KE E)).roots.card := Multiset.toFinset_card_le _
     omega
   have hadjoin_top : Algebra.adjoin KE (P.rootSet E) = ⊤ := by
+    have : Module.IsTorsionFree KE E := isTorsionFree_of_field KE E
     rw [eq_top_iff]
     intro x _
     have hα_root : α ∈ P.rootSet E := by
@@ -1142,6 +1148,8 @@ theorem lemma_4_1_end_action_proved
           change (σ (⟨(x.1 : Ω), x.2⟩ + ⟨(y.1 : Ω), y.2⟩) : Ω) = _
           rw [map_add]; rfl }
     let _ : Algebra EF Ω := σRing.toAlgebra
+    have : Module.IsTorsionFree EF Efull := isTorsionFree_of_field EF Efull
+    have := isTorsionFree_of_field EF Ω
     let τAlg : Efull →ₐ[EF] Ω := IsAlgClosed.lift (R := EF) (S := Efull) (M := Ω)
     have hτ_on_E : ∀ (x : Efull) (hx : (x : Ω) ∈ E), τAlg x = (σ ⟨(x : Ω), hx⟩ : Ω) := by
       intro x hx

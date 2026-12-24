@@ -3,6 +3,7 @@ Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LI
 -/
 module
 
+public import MobiusLifts.Core
 public import MobiusLifts.Defs.DiskAut
 public import MobiusLifts.Defs.CircleLine
 public import MobiusLifts.Defs.Example21
@@ -31,11 +32,6 @@ open scoped ComplexConjugate
 
 namespace MobiusLifts
 
-/-- Polymorphic textbook curve-theory hypothesis over algebraically closed `ℂ`-fields
-(Riemann–Hurwitz to `ℙ¹` and Hurwitz automorphism finiteness for genus `≥ 2`). -/
-abbrev CurveTheoryHyp : Type 1 :=
-  ∀ (Ω : Type) [Field Ω] [Algebra ℂ Ω] [IsAlgClosed Ω], CurveTheory Ω
-
 /-! ### Section 1: Introduction — basic lift properties and Theorem 1.1 -/
 
 /-- Every continuous circle map `f : S¹ → S¹` satisfying `f(v)^m = M(v^m)` is an
@@ -57,7 +53,7 @@ theorem prop_lift_mem_rotation_iff (m : ℕ+) (M : DiskAut) (f : DiffOmegaPosCir
   CircleLift.prop_lift_mem_rotation_iff_proved m M f hf
 
 /-- Theorem 1.1 (Circle amalgam): the natural homomorphism `∗_{𝕋, m ≥ 1} G_m → Diff^ω_+(S¹)`
-is injective. -/
+is injective, given the curve theory `CurveTheoryHyp`. -/
 theorem theorem_1_1_circle_amalgam (hCurve : CurveTheoryHyp) :
     Function.Injective circleAmalgamHom :=
   CircleAmalgam.theorem_1_1_circle_amalgam_of_path (@PathInduction.proposition_5_1_path_proved) hCurve
@@ -151,7 +147,8 @@ theorem example_2_1_dp_formula_31 :
 theorem example_2_1_maps (s : ℂ) :
     (s + 2 ≠ 0 → Example21.mapA.evalC s = (2 * s + 1) / (s + 2)) ∧
     (4 - s ≠ 0 → Example21.mapB.evalC s = (4 * s - 1) / (4 - s)) ∧
-    (2 + Complex.I * s ≠ 0 → Example21.mapC.evalC s = (2 * s - Complex.I) / (2 + Complex.I * s)) :=
+    (2 + Complex.I * s ≠ 0 →
+      Example21.mapC.evalC s = (2 * s - Complex.I) / (2 + Complex.I * s)) :=
   example_2_1_maps_proved s
 
 /-- Elimination and factorization in Example 2.1: any `(x, t, w)` satisfying
@@ -180,8 +177,8 @@ theorem example_2_1_quadratics_distinct_irreducible :
   example_2_1_quadratics_distinct_irreducible_proved
 
 /-- Discriminant and `t/x` characterization of Example 2.1: the polynomial
-`(-2i/5)(5X²+4)(4X²+5)` has simple zeros at `±2i/√5` and is not a square in `ℂ(X)`,
-and `(5X²+4)/(4X²+5)` is not a square in `ℂ(X)`. -/
+`(-2i/5)(5X²+4)(4X²+5)` is not a square in `ℂ(X)`, and `(5X²+4)/(4X²+5)` is not a square in
+`ℂ(X)`. Their common factor `5X²+4` has simple zeros at `±2i/√5`. -/
 theorem example_2_1_discriminant_not_square :
     ¬ IsSquare ((5 * RatFunc.X ^ 2 + 4) / (4 * RatFunc.X ^ 2 + 5) : RatFunc ℂ) ∧
     ¬ IsSquare (-(2 * RatFunc.C Complex.I / 5) *
@@ -565,6 +562,34 @@ theorem corollary_8_unique_reduced_word_of_circle
           (f' (j.cast hr.symm) : DiffOmegaPosCircle) * DiffOmegaPosCircle.rotation (ρ j.castSucc) =
             DiffOmegaPosCircle.rotation (ρ j.succ) * (f j : DiffOmegaPosCircle) :=
   AmalgamCore.corollary_8_unique_reduced_word_of_circle_proved hCircle r r' ms ms' hne hne' f f' hf hf' ρ₀ ρr heq
+
+/-- Section 8: full uniqueness of reduced expressions in `⟨G_m⟩` (composed right to left,
+`f_r ⋯ f_1`), under the curve theory `CurveTheoryHyp`: if two reduced words agree up to exterior
+rotations `ρ₀, ρr`, then they have the same length, the same level sequence, and differ only by
+intermediate rotations `f'_j · ρ_{j-1} = ρ_j · f_j`. -/
+theorem corollary_8_unique_reduced_word
+    (hCurve : CurveTheoryHyp)
+    (r r' : ℕ) (ms : Fin r → ℕ+) (ms' : Fin r' → ℕ+)
+    (hne : ∀ (j : Fin r) (hj : j.1 + 1 < r), ms j ≠ ms ⟨j.1 + 1, hj⟩)
+    (hne' : ∀ (j : Fin r') (hj : j.1 + 1 < r'), ms' j ≠ ms' ⟨j.1 + 1, hj⟩)
+    (f : ∀ j : Fin r, liftGroup (ms j))
+    (f' : ∀ j : Fin r', liftGroup (ms' j))
+    (hf : ∀ j : Fin r, (f j : DiffOmegaPosCircle) ∉ DiffOmegaPosCircle.rotationGroup)
+    (hf' : ∀ j : Fin r', (f' j : DiffOmegaPosCircle) ∉ DiffOmegaPosCircle.rotationGroup)
+    (ρ₀ ρr : Circle)
+    (heq : (List.ofFn (fun j : Fin r' => (f' j : DiffOmegaPosCircle))).reverse.prod *
+        DiffOmegaPosCircle.rotation ρ₀ =
+      DiffOmegaPosCircle.rotation ρr *
+        (List.ofFn (fun j : Fin r => (f j : DiffOmegaPosCircle))).reverse.prod) :
+    ∃ (hr : r' = r),
+      (∀ j : Fin r, ms' (j.cast hr.symm) = ms j) ∧
+      ∃ ρ : Fin (r + 1) → Circle,
+        ρ 0 = ρ₀ ∧ ρ (Fin.last r) = ρr ∧
+        ∀ j : Fin r,
+          (f' (j.cast hr.symm) : DiffOmegaPosCircle) * DiffOmegaPosCircle.rotation (ρ j.castSucc) =
+            DiffOmegaPosCircle.rotation (ρ j.succ) * (f j : DiffOmegaPosCircle) :=
+  corollary_8_unique_reduced_word_of_circle (theorem_1_1_circle_amalgam hCurve)
+    r r' ms ms' hne hne' f f' hf hf' ρ₀ ρr heq
 
 /-- Section 8: for irrational `q`, no positive real rescaling `d` makes both `d · 1` and
 `d · q` integers. -/

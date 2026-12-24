@@ -21,7 +21,7 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 Completes the finite-level induction for Theorem 1.1 (`Function.Injective circleAmalgamHom`),
 parameterized cleanly by:
-- `Proposition51Hyp` (the exact frozen signature of `proposition_5_1_path` / `C19`), and
+- `Proposition51Hyp` (the statement of `proposition_5_1_path`), and
 - the explicit polymorphic `CurveTheory Ω` hypothesis (`CurveTheoryHyp`).
 
 All group-theoretic, analytic, ultrafilter-germ, Kummer end-action, and Riemann–Hurwitz /
@@ -53,7 +53,7 @@ open UltrafilterField AmalgamCore
 
 noncomputable section
 
-/-- Exact frozen signature of `proposition_5_1_path` (`C19`) so `CircleAmalgam` builds
+/-- The statement of `proposition_5_1_path` as a proposition, so that `CircleAmalgam` builds
 independently and plugs directly into `PathInduction`. -/
 abbrev Proposition51Hyp : Prop :=
   ∀ {Ω : Type} [Field Ω] [Algebra ℂ Ω] [IsAlgClosed Ω]
@@ -961,6 +961,8 @@ private lemma split_germs_at_min
 
 /-! ### Part 4: Function Field `F` of a `CycleData` & Contradictions for `n = 1` and `n ≥ 2` -/
 
+set_option maxHeartbeats 800000 in
+set_option synthInstance.maxHeartbeats 100000 in
 /-- Build `IsFunctionField1 F` for `F = ℂ(range ell ∪ range rEnd)` from a `CycleData`. -/
 private lemma cycleData_isFunctionField1 {S : Finset ℕ+} {a : ℕ+} (C : CycleData S a) :
     let ell : Fin C.n → UFAlg := fun k => (C.v k 0) ^ (a : ℕ)
@@ -1485,9 +1487,9 @@ private lemma cycleData_contradiction
     have hinf := hPath CT S a hIH F hF P (fun j => C.hw_inS' _) sR sL eaR eaL heaR_in heaL_in
     exact hinf (Set.toFinite _)
 
-/-! ### Part 5: Finite-level induction and Theorem 1.1 (`C02`) -/
+/-! ### Part 5: Finite-level induction and Theorem 1.1 -/
 
-/-- Theorem 1.1 (`C02`) proved from `Proposition51Hyp` and `CurveTheoryHyp` by strong induction
+/-- Theorem 1.1, proved from `Proposition51Hyp` and `CurveTheoryHyp` by strong induction
 on `S.card` for finite level sets `S : Finset ℕ+`. -/
 theorem theorem_1_1_circle_amalgam_of_path
     (hPath : Proposition51Hyp)

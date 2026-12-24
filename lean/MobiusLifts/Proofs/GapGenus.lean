@@ -21,8 +21,8 @@ data (with only Lean's three standard foundations `[propext, Classical.choice, Q
 
 1. `IsFunctionField1.finite_over_transcendental`: any transcendental element `x ∈ L` of a
    one-variable function field `L / ℂ` has `[L : ℂ(x)] < ∞` and `0 < [L : ℂ(x)]`.
-2. Valuation and ramification-index laws on `CurveTheory`: `ramIdx_pow` for `x ↦ x^e` and
-   `ramIdx_evalField` for `x ↦ M(x)` (`M ∈ Aut(𝔻)`).
+2. Valuation and ramification-index laws on `CurveTheory`: for `x ↦ x^e` and
+   for `x ↦ M(x)` (`M ∈ Aut(𝔻)`).
 3. `rational_field_genus_zero`: if `L = ℂ(x)` for a transcendental `x`, then `CT.genus L hL = 0`.
 4. `lemma_3_3_gap_genus_and_branch_values_proved`: any function field containing a gap's
    intermediate powers has `1 ≤ CT.genus L hL`, and when `CT.genus L hL = 1`, both endpoint
@@ -606,7 +606,7 @@ lemma valAt_and_ramIdx_pow_some_ne_zero (P : CT.Place L hL) {x : L} (hx : Transc
 
 end CurveTheory
 
-/-! #### Action of `DiskAut` on `ℙ¹(ℂ) = Option ℂ` and `ramIdx_evalField` -/
+/-! #### Action of `DiskAut` on `ℙ¹(ℂ) = Option ℂ` and the ramification index -/
 
 /-- Fractional linear action of `M ∈ Aut(𝔻)` on `ℙ¹(ℂ) = Option ℂ`. -/
 def DiskAut.evalP1 (M : DiskAut) : Option ℂ → Option ℂ
@@ -1934,7 +1934,7 @@ private lemma ChainWord.reverse_junctionGcd (w : ChainWord) (a : ℕ+) (j : Fin 
       (⟨w.len - j.1, by omega⟩ : Fin (w.len + 1)).succ := Fin.ext (by simp; omega)
   rw [h1, h2]
 
-/-! ### Part 6: Main Theorems (`C12b`, `C13`, `C13b`) -/
+/-! ### Part 6: Main Theorems -/
 
 /-- Lemma 3.3 (Gap genus and genus-one branch values): exact proof of
 `Paper/Statements.lean`'s `lemma_3_3_gap_genus_and_branch_values`. -/
