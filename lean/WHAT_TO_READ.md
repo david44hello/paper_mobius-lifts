@@ -44,7 +44,7 @@ No object of the paper occurs in it: no circle, no disk automorphism, no lift, n
 | Section 1.1 | `corollary_kmm_injective` | `LineAction` | given `CurveTheoryHyp` |
 | Section 8 | `corollary_8_unique_reduced_word` | `AmalgamCore` | given `CurveTheoryHyp`. Both words reduced, equal up to a rotation on each side |
 | Example 2.1 | `example_2_1_dp_formula_31`, `example_2_1_maps`, `example_2_1_elimination`, `example_2_1_quadratics_distinct_irreducible`, `example_2_1_discriminant_not_square`, `example_2_1_fiber_at_one` | `Example21` | no hypothesis. The fractions and the elimination are stated where the denominators are not 0 |
-| Example 2.1, Figure 1 | `example_2_1_loop_orbit_separation`, `example_2_1_figure_1_loop_swap` | `ExampleSplit`, `ExampleSplitMonodromy` | no hypothesis. Closed paths from $x=1$ and continuous solutions along them |
+| Example 2.1, Figure 1 | `example_2_1_loop_orbit_separation`, `example_2_1_figure_1_loop_swap` | `ExampleSplit`, `ExampleSplitMonodromy` | No outside input. Separation holds for continuous solutions along loops based at 1 avoiding the zeros of $x(2x^2+1)$. One loop avoiding the full `branchLocus` realizes both swaps |
 
 ## How the proof goes
 
